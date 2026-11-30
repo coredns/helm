@@ -441,6 +441,11 @@ autoscaler:
     # i.e. strategy.spinnaker.io/versioned: "false" to ensure configmap isn't renamed
     annotations: {}
 
+    # Use an external ConfigMap that already exists with a given name. The
+    # scaling options and configmap annotations will be ignored if an
+    # external configmap is specified.
+    name: null
+
   # Enables the livenessProbe for cluster-proportional-autoscaler - this requires version 1.8.0+ of the autoscaler
   livenessProbe:
     enabled: true

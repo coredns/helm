@@ -1,6 +1,6 @@
 apiVersion: v2
 name: coredns
-version: 1.50.8
+version: 1.50.9
 appVersion: 1.14.7
 home: https://coredns.io
 icon: https://coredns.io/images/CoreDNS_Colour_Horizontal.png
@@ -20,5 +20,5 @@ maintainers:
 type: application
 annotations:
   artifacthub.io/changes: |
-    - kind: changed
-      description: The chart repository (https://github.com/coredns/helm) is the first entry in sources, so helm push sets it as the OCI chart's org.opencontainers.image.source annotation and Renovate finds the chart's release notes
+    - kind: added
+      description: The autoscaler (CPA) can now use an external configmap.
