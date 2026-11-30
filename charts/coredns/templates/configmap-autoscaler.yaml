@@ -1,4 +1,4 @@
-{{- if .Values.autoscaler.enabled }}
+{{- if (and .Values.autoscaler.enabled (eq .Values.autoscaler.configmap.name nil)) }}
 ---
 kind: ConfigMap
 apiVersion: v1

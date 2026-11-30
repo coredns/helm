@@ -9,6 +9,7 @@
 {{- $_ := set $asExtraLabels $k $v }}
 {{- end }}
 {{- $asExtraLabels = merge $asExtraLabels (default dict .Values.autoscaler.customLabels) }}
+{{- $asConfigMap := .Values.autoscaler.configmap.name | default (printf "%s-autoscaler" (include "coredns.fullname" .)) }}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -113,7 +114,7 @@ spec:
         command:
           - /cluster-proportional-autoscaler
           - --namespace={{ .Release.Namespace }}
-          - --configmap={{ template "coredns.fullname" . }}-autoscaler
+          - --configmap={{ $asConfigMap }}
           - --target=Deployment/{{ default (include "coredns.fullname" .) .Values.deployment.name }}
           - --logtostderr=true
           - --v=2
