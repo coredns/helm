@@ -129,6 +129,28 @@ tests:
               name: tcp-853
               protocol: TCP
 
+  - it: should default the metrics containerPort when prometheus has no address
+    set:
+      servers:
+        - zones:
+            - zone: .
+          port: 53
+          plugins:
+            - name: errors
+            - name: prometheus
+    documentIndex: 0
+    template: templates/deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].ports
+          value:
+            - containerPort: 53
+              name: udp-53
+              protocol: UDP
+            - containerPort: 9153
+              name: tcp-9153
+              protocol: TCP
+
   - it: should start the readiness probe without a delay by default
     template: templates/deployment.yaml
     documentIndex: 0

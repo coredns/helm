@@ -231,7 +231,8 @@ Generate the list of ports automatically from the server definitions
         {{/* Fetch port from the configuration if the prometheus section exists */}}
         {{- range .plugins -}}
             {{- if eq .name "prometheus" -}}
-                {{- $prometheus_addr := toString .parameters -}}
+                {{/* Without an address the prometheus plugin listens on localhost:9153 */}}
+                {{- $prometheus_addr := toString (default "localhost:9153" .parameters) -}}
                 {{- $prometheus_addr_list := regexSplit ":" $prometheus_addr -1 -}}
                 {{- $prometheus_port := last $prometheus_addr_list }}
                 {{- $ports := set $ports $prometheus_port (dict "istcp" true "isudp" false) -}}
