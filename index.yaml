@@ -3,6 +3,35 @@ entries:
   coredns:
   - annotations:
       artifacthub.io/changes: |
+        - kind: fixed
+          description: A prometheus plugin without parameters now renders containerPort 9153, the plugin's default, instead of an invalid port 0 named tcp-<nil>
+    apiVersion: v2
+    appVersion: 1.14.7
+    created: "2026-12-14T09:11:40.173349654Z"
+    description: CoreDNS is a DNS server that chains plugins and provides Kubernetes
+      DNS Services
+    digest: c630270c183db9e4beaeda9be7113f70006ea55132a393eb932289798d7805ef
+    home: https://coredns.io
+    icon: https://coredns.io/images/CoreDNS_Colour_Horizontal.png
+    keywords:
+    - coredns
+    - dns
+    - kubedns
+    maintainers:
+    - name: mrueg
+    - name: haad
+    - name: hagaibarel
+    - name: shubham-cmyk
+    name: coredns
+    sources:
+    - https://github.com/coredns/helm
+    - https://github.com/coredns/coredns
+    type: application
+    urls:
+    - https://github.com/coredns/helm/releases/download/coredns-1.50.9/coredns-1.50.9.tgz
+    version: 1.50.9
+  - annotations:
+      artifacthub.io/changes: |
         - kind: changed
           description: The chart repository (https://github.com/coredns/helm) is the first entry in sources, so helm push sets it as the OCI chart's org.opencontainers.image.source annotation and Renovate finds the chart's release notes
     apiVersion: v2
@@ -2709,4 +2738,4 @@ entries:
     urls:
     - https://github.com/coredns/helm/releases/download/coredns-1.14.0/coredns-1.14.0.tgz
     version: 1.14.0
-generated: "2026-11-16T08:54:26.29379516Z"
+generated: "2026-12-14T09:11:40.173605997Z"
