@@ -23,7 +23,11 @@ data:
     {{- range $idx, $zone := .zones }}{{ if $idx }} {{ else }}{{ end }}{{ default "" $zone.scheme }}{{ default "." $zone.zone }}{{ else }}.{{ end -}}
     {{- if .port }}:{{ .port }} {{ end -}}
     {
-      {{- range .plugins }}
+      {{- $plugins := .plugins }}
+      {{- if and $.Values.extraPlugins (include "coredns.servesRootZone" .) }}
+          {{- $plugins = concat (default list $plugins) $.Values.extraPlugins }}
+      {{- end }}
+      {{- range $plugins }}
         {{ .name }}{{ if .parameters }} {{ .parameters }}{{ end }}{{ if .configBlock }} {
 {{ .configBlock | indent 12 }}
         }{{ end }}

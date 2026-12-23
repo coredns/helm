@@ -156,6 +156,7 @@ The command removes all the Kubernetes components associated with the chart and 
 | `podSecurityContext`                           | Pod level securityContext of the CoreDNS pods                                                                                             | {}                                                           |
 | `securityContext`                              | securityContext of the CoreDNS container; the defaults satisfy the `restricted` Pod Security Standard                                     | non-root 65532, NET_BIND_SERVICE only, RuntimeDefault seccomp |
 | `servers`                                      | Configuration for CoreDNS and plugins                                                                                                     | See values.yml                                               |
+| `extraPlugins`                                 | Plugins appended to server blocks serving the root zone (`.`)                                                                             | `[]`                                                         |
 | `terminationMessagePolicy`                     | terminationMessagePolicy of the CoreDNS container; `FallbackToLogsOnError` shows the end of its log when it exits with an error           | `FallbackToLogsOnError`                                      |
 | `livenessProbe.enabled`                        | Enable/disable the Liveness probe                                                                                                         | `true`                                                       |
 | `livenessProbe.initialDelaySeconds`            | Delay before liveness probe is initiated                                                                                                  | `0`                                                          |
@@ -256,6 +257,24 @@ $ helm install coredns coredns/coredns -f values.yaml
 ```
 
 > **Tip**: You can use the default [values.yaml](/charts/coredns/values.yaml)
+
+### Adding plugins to the root zone
+
+Use `extraPlugins` to extend the default plugin list without copying `servers`.
+For example, to log denials and errors:
+
+```yaml
+extraPlugins:
+  - name: log
+    parameters: "."
+    configBlock: |-
+      class denial error
+```
+
+Entries use the same format as `servers[].plugins` and are appended in the order given.
+They apply to each server block serving `.`, including blocks that omit `zones` or the zone name.
+All zones in a shared block use the same plugins. Separate blocks serving only named zones are unchanged.
+Avoid adding a plugin already in the block unless it supports multiple instances.
 
 ## Caveats
 

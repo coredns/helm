@@ -85,6 +85,18 @@ Allow k8s-app label to be overridden
 {{- end -}}
 
 {{/*
+A server block serves the root zone when zones or a zone name is omitted,
+or when any of its zones is explicitly ".". Return an empty string otherwise.
+*/}}
+{{- define "coredns.servesRootZone" -}}
+    {{- $root := not .zones -}}
+    {{- range .zones -}}
+        {{- $root = or $root (eq (default "." .zone) ".") -}}
+    {{- end -}}
+    {{- if $root -}}true{{- end -}}
+{{- end -}}
+
+{{/*
 Port a server block listens on. When port is not set, use the default
 CoreDNS picks for the scheme of the first zone.
 */}}
@@ -229,7 +241,11 @@ Generate the list of ports automatically from the server definitions
         {{- $ports := set $ports $port $innerdict -}}
 
         {{/* Fetch port from the configuration if the prometheus section exists */}}
-        {{- range .plugins -}}
+        {{- $plugins := .plugins -}}
+        {{- if and $.Values.extraPlugins (include "coredns.servesRootZone" .) -}}
+            {{- $plugins = concat (default list $plugins) $.Values.extraPlugins -}}
+        {{- end -}}
+        {{- range $plugins -}}
             {{- if eq .name "prometheus" -}}
                 {{/* Without an address the prometheus plugin listens on localhost:9153 */}}
                 {{- $prometheus_addr := toString (default "localhost:9153" .parameters) -}}

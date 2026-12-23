@@ -39,3 +39,34 @@ tests:
       - matchRegex:
           path: 'data["db.example.com"]'
           pattern: "example\\.com\\.\\s+IN\\s+A\\s+192\\.0\\.2\\.1"
+
+  - it: should append extra plugins after the default plugins in order
+    set:
+      extraPlugins:
+        - name: log
+          parameters: "."
+          configBlock: |-
+            class denial error
+        - name: nsid
+    asserts:
+      - matchRegex:
+          path: data.Corefile
+          pattern: 'loadbalance\s+log \. \{\s+class denial error\s+\}\s+nsid\s+\}'
+
+  - it: should add extra plugins to the implicit root zone but not a separate named zone
+    set:
+      servers:
+        - zones:
+            - zone: example.org
+          port: 53
+          plugins:
+            - name: errors
+        - port: 53
+          plugins:
+            - name: whoami
+      extraPlugins:
+        - name: log
+    asserts:
+      - matchRegex:
+          path: data.Corefile
+          pattern: 'example\.org:53 \{\s+errors\s+\}\s+\.:53 \{\s+whoami\s+log\s+\}'
