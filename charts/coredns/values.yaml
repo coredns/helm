@@ -181,6 +181,15 @@ servers:
 #       hello world
 #       foo bar
 
+# Append plugins to server blocks serving the root zone (.), including when zones
+# is omitted. Use the same format as servers[].plugins.
+# extraPlugins:
+# - name: log
+#   parameters: "."
+#   configBlock: |-
+#     class denial error
+extraPlugins: []
+
 # Extra configuration that is applied outside of the default zone block.
 # Example to include additional config files, which may come from extraVolumes:
 # extraConfig:

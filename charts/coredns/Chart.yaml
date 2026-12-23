@@ -1,6 +1,6 @@
 apiVersion: v2
 name: coredns
-version: 1.50.10
+version: 1.50.11
 appVersion: 1.14.7
 home: https://coredns.io
 icon: https://coredns.io/images/CoreDNS_Colour_Horizontal.png
@@ -20,5 +20,5 @@ maintainers:
 type: application
 annotations:
   artifacthub.io/changes: |
-    - kind: fixed
-      description: extraSecrets are mounted with mode 0444 by default instead of 400 (decimal, so 0620), which the non-root CoreDNS user could not read
+    - kind: added
+      description: Add extraPlugins to append plugins to root zone server blocks without replacing the default plugin list

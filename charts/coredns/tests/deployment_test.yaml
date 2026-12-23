@@ -247,3 +247,23 @@ tests:
             secret:
               secretName: etcd-client-certs
               defaultMode: 288
+
+  - it: should expose the metrics port of an extra prometheus plugin
+    set:
+      servers:
+        - zones:
+            - zone: .
+          plugins:
+            - name: errors
+      extraPlugins:
+        - name: prometheus
+          parameters: 0.0.0.0:9253
+    documentIndex: 0
+    template: templates/deployment.yaml
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].ports
+          content:
+            containerPort: 9253
+            name: tcp-9253
+            protocol: TCP
